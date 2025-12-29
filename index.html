@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الملابس الإلكتروني</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background-color: #f8f9fa; color: #333; }
+        header { background-color: #007bff; color: white; text-align: center; padding: 20px; }
+        nav { background-color: #343a40; padding: 10px; text-align: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+        .search { margin: 20px; text-align: center; }
+        .search input { padding: 10px; width: 300px; }
+        .products { display: flex; flex-wrap: wrap; justify-content: center; padding: 20px; }
+        .product { background: white; margin: 10px; padding: 15px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 250px; text-align: center; }
+        .product img { width: 100%; height: 200px; object-fit: cover; }
+        button { background-color: #28a745; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 5px; margin: 5px; }
+        button:hover { background-color: #218838; }
+        .cart { position: fixed; top: 10px; right: 10px; background: #fff; padding: 10px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 300px; max-height: 400px; overflow-y: auto; }
+        .cart h3 { margin: 0; }
+        .cart ul { list-style: none; padding: 0; }
+        .cart li { margin: 5px 0; display: flex; justify-content: space-between; }
+        .cart li button { background-color: #dc3545; color: white; padding: 5px; }
+        .cart li button:hover { background-color: #c82333; }
+        .categories { text-align: center; margin: 20px; }
+        .categories button { margin: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>متجر الملابس الإلكتروني</h1>
+        <p>أفضل الملابس بأسعار مميزة!</p>
+    </header>
+
+    <nav>
+        <a href="#men">رجالي</a>
+        <a href="#women">نسائي</a>
+        <a href="#kids">أطفال</a>
+        <a href="#contact">تواصل</a>
+    </nav>
+
+    <div class="search">
+        <input type="text" id="search" placeholder="ابحث عن منتج...">
+        <button onclick="searchProducts()">بحث</button>
+    </div>
+
+    <div class="categories">
+        <button onclick="filterCategory('all')">الكل</button>
+        <button onclick="filterCategory('men')">رجالي</button>
+        <button onclick="filterCategory('women')">نسائي</button>
+        <button onclick="filterCategory('kids')">أطفال</button>
+    </div>
+
+    <div class="cart">
+        <h3>السلة</h3>
+        <ul id="cart-items"></ul>
+        <p>الإجمالي: <span id="total">0</span> جنيه</p>
+        <button onclick="checkout()">الدفع</button>
+    </div>
+
+    <div class="products" id="products">
+        <!-- منتجات رجالي -->
+        <div class="product men" data-name="قميص رجالي">
+            <img src="https://via.placeholder.com/250x200?text=قميص+رجالي" alt="قميص رجالي">
+            <h3>قميص رجالي</h3>
+            <p>قميص قطني مريح.</p>
+            <p>السعر: 150 جنيه</p>
+            <button onclick="addToCart('قميص رجالي', 150)">أضف إلى السلة</button>
+        </div>
+        <div class="product men" data-name="بنطال رجالي">
+            <img src="https://via.placeholder.com/250x200?text=بنطال+رجالي" alt="بنطال رجالي">
+            <h3>بنطال رجالي</h3>
+            <p>بنطال جينز أنيق.</p>
+            <p>السعر: 200 جنيه</p>
+            <button onclick="addToCart('بنطال رجالي', 200)">أضف إلى السلة</button>
+        </div>
+        <!-- منتجات نسائي -->
+        <div class="product women" data-name="فستان نسائي">
+            <img src="https://via.placeholder.com/250x200?text=فستان+نسائي" alt="فستان نسائي">
+            <h3>فستان نسائي</h3>
+            <p>فستان صيفي جميل.</p>
+            <p>السعر: 180 جنيه</p>
+            <button onclick="addToCart('فستان نسائي', 180)">أضف إلى السلة</button>
+        </div>
+        <div class="product women" data-name="بلوزة نسائية">
+            <img src="https://via.placeholder.com/250x200?text=بلوزة+نسائية" alt="بلوزة نسائية">
+            <h3>بلوزة نسائية</h3>
+            <p>بلوزة حريرية فاخرة.</p>
+            <p>السعر: 120 جنيه</p>
+            <button onclick="addToCart('بلوزة نسائية', 120)">أضف إلى السلة</button>
+        </div>
+        <!-- منتجات أطفال -->
+        <div class="product kids" data-name="قميص أطفال">
+            <img src="https://via.placeholder.com/250x200?text=قميص+أطفال" alt="قميص أطفال">
+            <h3>قميص أطفال</h3>
+            <p>قميص قطني للأطفال.</p>
+            <p>السعر: 80 جنيه</p>
+            <button onclick="addToCart('قميص أطفال', 80)">أضف إلى السلة</button>
+        </div>
+        <div class="product kids" data-name="بنطال أطفال">
+            <img src="https://via.placeholder.com/250x200?text=بنطال+أطفال" alt="بنطال أطفال">
+            <h3>بنطال أطفال</h3>
+            <p>بنطال مريح للأطفال.</p>
+            <p>السعر: 90 جنيه</p>
+            <button onclick="addToCart('بنطال أطفال', 90)">أضف إلى السلة</button>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; background-color: #343a40; color: white;">
+        <p>تواصل معنا: email@example.com | هاتف: 0123456789</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cart.push({ name, price, id: Date.now() });
+            total += price;
+            updateCart();
+        }
+
+        function removeFromCart(id) {
+            const index = cart.findIndex(item => item.id === id);
+            if (index > -1) {
+                total -= cart[index].price;
+                cart.splice(index, 1);
+                updateCart();
+            }
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `${item.name} - ${item.price} جنيه <button onclick="removeFromCart(${item.id})">حذف</button>`;
+                cartItems.appendChild(li);
+            });
+            document.getElementById('total').textContent = total;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('السلة فارغة!');
+                return;
+            }
+            alert(`إجمالي الدفع: ${total} جنيه. شكراً لشرائك! (ربط بـ PayPal للدفع الحقيقي)`);
+            cart = [];
+            total = 0;
+            updateCart();
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const products = document.querySelectorAll('.product');
+            products.forEach(product => {
+                const name = product.getAttribute('data-name').toLowerCase();
+                product.style.display = name.includes(query) ? 'block' : 'none';
+            });
+        }
+
+        function filterCategory(category) {
+            const products = document.querySelectorAll('.product');
+            products.forEach(product => {
+                if (category === 'all' || product.classList.contains(category)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
